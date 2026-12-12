@@ -25,6 +25,10 @@
 - Progresi dirancang **lama tamat**: target endgame (pet tier atas,
   max stat, guild max, gelar tertinggi) berada di kisaran ratusan jam
   bermain, bukan hitungan hari.
+- **76 aksi RPG beranimasi proses** lewat edit pesan bertahap, output
+  teks RPG dirombak total, tutorial didesain ulang, 34 nama perintah
+  dibuat lebih gampang ditebak (nama lama tetap alias), dan perang
+  guild sekarang berkabar lewat DM.
 
 ---
 
@@ -49,8 +53,8 @@ menyeluruh, bukan sekadar ganti nama perintah:
   eris) **dihapus total** — tidak ada lagi saldo yatim yang tidak bisa
   dipakai. Gold dilebur ke **Emas**, petFood dilebur ke makanan pet,
   rock dilebur ke batu.
-- Semua teks RPG memakai format bersih bot: judul tebal +
-  `• Label: Nilai`, tanpa bingkai kotak warisan source lama.
+- Semua teks RPG dirombak total tampilannya (detail di bagian
+  Pengalaman main di bawah), tanpa bingkai kotak warisan source lama.
 - Perintah jorok warisan source lama tidak ikut dibawa.
 
 ## Profil, inventaris, dan papan peringkat
@@ -329,10 +333,50 @@ tidak ada judi melawan sistem yang EV-nya positif:
   melebihi saldo ditolak rapi tanpa menyentuh saldo.
 - Judi gratis Limit RPG.
 
+## Pengalaman main: animasi proses dan output teks
+
+RPG-nya tidak cuma kembali, cara mainnya juga dirombak supaya terasa
+hidup di WhatsApp:
+
+- **Animasi proses edit pesan bertahap untuk 76 aksi RPG.** Kerja,
+  petualangan, dungeon, mancing, nambang, judi, gacha, klaim, sampai
+  `.ytlive` sekarang menampilkan prosesnya dulu lewat pesan yang
+  diedit bertahap, baru hasil akhir. Contoh `.kerja dokter`: pasien
+  masuk, diperiksa, ditangani, lalu hasil dan bayarannya muncul.
+  `.slot` reel-nya berhenti satu-satu. Hasil dan hadiah ditentukan
+  sekali di awal, animasi hanya menampilkan jalannya, jadi tidak ada
+  hadiah dobel dan cooldown/limit tidak berubah.
+- Aksi lihat-lihat (profil, inventaris, toko, daftar) tetap langsung
+  tampil tanpa animasi, dan transaksi instan konfirmasinya diperkaya
+  isinya. Error, usage, dan limit habis juga langsung, tidak dibuat
+  menunggu.
+- **Rombak total output teks RPG.** Semua permukaan RPG sekarang
+  memakai bahasa format WhatsApp yang sama: judul dan seksi tebal
+  ber-emoji dengan napas antar kelompok, nilai penting tebal,
+  perintah yang bisa diketik tampil monospace, petunjuk tampil
+  sebagai kutipan. Profil tidak lagi tembok bullet datar, inventaris
+  berseksi jelas, dan 347 pesan error/usage disapu supaya enak dibaca
+  di HP.
+- **34 nama perintah RPG diganti jadi lebih gampang ditebak**,
+  misalnya `.profilfile` menjadi `.profilerpg`, `.createguild`
+  menjadi `.guildbuat`, `.questgame` menjadi `.kuisquest`. Semua nama
+  lama tetap jalan sebagai alias, jadi kebiasaan lama tidak putus.
+- **Notifikasi DM perang guild.** Deklarasi perang masuk DM owner
+  guild lawan lengkap cara terima/tolaknya, hasil perang dan
+  penolakan masuk DM owner penyerang. Guild tidak terikat grup, jadi
+  guild dari grup berbeda tetap bisa perang lewat satu database yang
+  sama.
+
 ## Tutorial dan pintu masuk
 
 - `.tutorial` — panduan RPG Tempest berbab di dalam bot, terdaftar
   sebagai fitur; menu utama menunjuk ke sini untuk pemain baru.
+  Tampilannya didesain ulang: tiga langkah pemula di depan
+  (`.daily`, `.kerja kuli`, `.profilerpg`), daftar bab satu baris per
+  bab lengkap perintahnya, isi bab paragraf mengalir dengan navigasi
+  bab sebelum/berikutnya. Parser-nya toleran cara ngetik orang:
+  `.tutorial bab 1`, `.tutorial bab1`, `.tutorial klaim`, dan
+  `.tutorial berikutnya` semua jalan.
 - `.menu rpg` — 150 fitur RPG dengan badge biaya limit.
 - Angka menu jujur: yang tampil dihitung yang tampil (287 total /
   150 RPG), fitur owner/system tersembunyi tidak digembungkan ke
