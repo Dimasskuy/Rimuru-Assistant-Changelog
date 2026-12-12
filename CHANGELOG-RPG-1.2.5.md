@@ -41,10 +41,10 @@ menyeluruh, bukan sekadar ganti nama perintah:
 - **Labirin Tempest** — nama dungeon/petualangan utama.
 - **Gelar Tempest** — tangga gelar dari level, puncaknya
   **Tangan Kanan Raja Iblis** di level 1001. Cek gelar sendiri dengan
-  `.checkrole`.
+  `.cekrole`.
 - **Poin Tempest** — poin hasil penukaran Koin Tempest dan sebaliknya
-  (`.moneytopoin`, `.pointomoney`, `.cekpoin`), serta point XP yang
-  bisa ditukar jadi stat lewat `.exchangepoint`.
+  (`.koinkepoin`, `.poinkekoin`, `.cekpoin`), serta point XP yang
+  bisa ditukar jadi stat lewat `.tukarpointxp`.
 - Mata uang mati warisan source lama (coin, chip, saldo, litecoin,
   eris) **dihapus total** — tidak ada lagi saldo yatim yang tidak bisa
   dipakai. Gold dilebur ke **Emas**, petFood dilebur ke makanan pet,
@@ -55,14 +55,14 @@ menyeluruh, bukan sekadar ganti nama perintah:
 
 ## Profil, inventaris, dan papan peringkat
 
-- `.profilfile` — profil RPG lengkap: level, gelar, stat tempur,
+- `.profilerpg` — profil RPG lengkap: level, gelar, stat tempur,
   Limit RPG, dan Limit Fitur tampil dua-duanya.
 - `.inv` — satu inventaris untuk semuanya. Seksi lama
   `.karung`/`.kulkas`/`.kandang`/`.kolam` digabung ke sini; 12 pet
   katalog tampil semua, crate dan gardenboxs tampil dan terhitung di
   total box.
 - `.balance` dan `.dompet` — saldo Koin Tempest, XP, Diamond, limit.
-- `.lbrpg` — papan peringkat pemain RPG.
+- `.toprpg` — papan peringkat pemain RPG.
 - `.cooldown` — status cooldown semua aksi, sinkron dengan boost
   premium.
 - Pemain lama yang sudah terdaftar sebelum update langsung bisa main:
@@ -82,7 +82,7 @@ Perubahan struktural terbesar di v1.2.5:
   tidak menghabiskan jatah main.
 - Menu RPG menandai aksi berbayar dengan badge **"1 limit RPG"**,
   jadi biaya terlihat sebelum perintah dijalankan.
-- Kartu "Limit RPG Habis" mengarahkan ke `.profilfile` tempat Limit
+- Kartu "Limit RPG Habis" mengarahkan ke `.profilerpg` tempat Limit
   RPG sebenarnya ditampilkan.
 - Limit RPG tambahan bisa dibeli di `.shop` dan didapat dari klaim
   berkala, misi harian, dan airdrop.
@@ -98,7 +98,7 @@ Premium sekarang punya nilai nyata di dalam game:
   tidak terpotong.
 - **Konten eksklusif**: `.premgift` berkala khusus premium, crate tier
   premium, dan pet premium tema Tempest (Slime dan Serigala Tempest).
-- Penanda premium tampil di profil dan `.lbrpg`.
+- Penanda premium tampil di profil dan `.toprpg`.
 - Boost hanya berlaku untuk hadiah sistem. Hasil jual, transfer masuk,
   kemenangan PvP, rampasan, pembayaran judi, dan bansos **tidak**
   di-boost — ekonomi antar-pemain tetap konservatif, uang tidak
@@ -127,7 +127,7 @@ total**. Penggantinya:
 ## Ekonomi dan hierarki harga
 
 Seluruh harga RPG sekarang satu sumber kebenaran: satu tabel harga
-global dipakai `.shop`, `.pasar`, `.shopfish`, `.gunshop`, `.resto`,
+global dipakai `.shop`, `.pasar`, `.tokoikan`, `.tokosenjata`, `.resto`,
 crafting, dan crate. Tidak ada lagi harga beda antar-toko untuk barang
 yang sama.
 
@@ -152,7 +152,7 @@ Tangga permata dan logam:
   per aksi. Emas terkonsumsi di `.meracik`. Jalur lain yang dulu
   menghujani emas/diamond (petualangan, tambang sesi) diskalakan
   turun pada fix pra-deploy supaya kelangkaan ini nyata.
-- Senjata `.gunshop` ditata ulang tangganya: senjata tradisional di
+- Senjata `.tokosenjata` ditata ulang tangganya: senjata tradisional di
   dasar, sniper berjenjang sampai Barrett M82 di puncak 2.500.000,
   dan senjata memberi bobot damage nyata di pertarungan
   (+5% per tier, maks +25%) — bukan sink pajangan.
@@ -175,19 +175,19 @@ satu patokan sehat (`.kerja` ±96.000 Koin Tempest/jam untuk free):
 - `.kerja` — kerja cepat: ojek, pedagang, dokter, petani, montir,
   kuli, polisi.
 - Pekerjaan tetap berjenjang: `.lamarkerja` sesuai level, `.job`
-  info pekerjaan, `.jobkerja` bekerja dengan bayaran naik mengikuti
+  info pekerjaan, `.kerjajob` bekerja dengan bayaran naik mengikuti
   tier (youtuber sampai trader/dokter/hunter di level tinggi).
 - `.work` klasik berhadiah crate dan material, `.nguli` upah harian,
   `.mulung` kumpulkan botol/kaleng/kardus, `.berdagang` berdua,
   `.berbisnis` berempat.
 - Profesi mini-game: `.ojek`, `.taxi`, `.roket`, `.ngaji`, `.dokter`,
-  `.kencan`, `.nyawer`, dan akun YouTube RPG (`.createakunyt`,
+  `.kencan`, `.nyawer`, dan akun YouTube RPG (`.buatakunyt`,
   `.ytlive` dengan subscriber, donasi, dan play button).
 - `.ngepet` tetap ada sebagai judi kecil berisiko: sekarang mensyaratkan
   saldo minimum dan nilai harapannya negatif — untung-untungan, bukan
   faucet.
 - Klaim berkala lengkap: `.hourly`, `.daily`, `.weekly`, `.monthly`,
-  `.yearly`, `.bonus`, `.collect`, `.gajian`, `.dailymisi`,
+  `.yearly`, `.bonus`, `.collect`, `.gajian`, `.misiharian`,
   `.airdrop`. Nominalnya wajar terhadap patokan, cooldown-nya benar.
 
 ## Gathering dan sumber daya
@@ -201,10 +201,10 @@ satu patokan sehat (`.kerja` ±96.000 Koin Tempest/jam untuk free):
 - `.berburu` — 12 jenis hewan ke kandang, dijual di `.pasar`.
 - `.hunter` — lawan monster acak, menang atau mati.
 - `.mancing` — mode emosi dan mode bertingkat; ikan dijual di
-  `.shopfish` dan `.pasar`.
-- `.berkebon` — tanam 5 bibit, panen buah (`.buah` untuk stok);
+  `.tokoikan` dan `.pasar`.
+- `.berkebun` — tanam 5 bibit, panen buah (`.buah` untuk stok);
   ekonomi kebun diseimbangkan supaya tidak lagi menghukum pemain.
-- Alat punya level dan durability: `.uptool` upgrade, `.repair`
+- Alat punya level dan durability: `.upgradealat` upgrade, `.repair`
   perbaiki, `.craft` buat alat dari bahan, `.build` bangun bangunan
   dari kayu dan batu, `.meracik` ramuan/potion/string, `.cook` masak,
   `.eat` makan, `.heal` potion.
@@ -221,12 +221,12 @@ satu patokan sehat (`.kerja` ±96.000 Koin Tempest/jam untuk free):
   tidak lagi mencetak limit neto.
 - `.dungeon` — masuk bersama sampai 4 pemain, taklukkan ruangan,
   loot termasuk boxs dan berlian sejati, point XP untuk
-  `.exchangepoint`.
+  `.tukarpointxp`.
 - `.misi` — misi berperingkat F sampai SSS berhadiah EXP, Kristal
   Sihir, dan Permata Jura. Reroll misi dibatasi (maks 3 per 30 menit)
   supaya peringkat SSS tidak bisa di-farming dengan buang-ambil
   berulang.
-- `.questgame` — kuis berhadiah EXP dan Kristal Sihir; hadiah kristal
+- `.kuisquest` — kuis berhadiah EXP dan Kristal Sihir; hadiah kristal
   diskalakan ke nilai jualnya supaya kuis setara aktivitas lain,
   bukan faucet terbesar di game.
 
@@ -239,21 +239,21 @@ satu patokan sehat (`.kerja` ±96.000 Koin Tempest/jam untuk free):
   rumus damage, bukan angka pajangan.
 - Stat bisa dilatih (`.berlatih`, biaya stamina, kini ber-cooldown dan
   ber-cap) atau dibeli (`.buyattack`, `.buydefense`, `.buyspeed`,
-  `.buystrenght` — 25.000 per poin, batas beli 500 per stat; max
+  `.buystrength` — 25.000 per poin, batas beli 500 per stat; max
   semua stat = sink endgame ±50.000.000).
 - `.duel` dengan terima/tolak eksplisit, `.bertarung` taruhan yang
   disepakati dua pihak — hadiah PvP adalah **transfer dari saldo
   lawan**, sistem tidak mencetak uang dari pertarungan.
-- Adu pet per spesies (`.fightkucing`, `.fightphonix`,
+- Adu pet per spesies (`.fightkucing`, `.fightphoenix`,
   `.fightgriffin`, `.fightkyubi`, `.fightnaga`, `.fightcentaur`) dan
   `.battlepet` umum.
-- `.attacktitan`, `.koboy` kejar penjahat 5 langkah, `.warewolf`
+- `.attacktitan`, `.koboy` kejar penjahat 5 langkah, `.werewolfrpg`
   permainan grup, `.kill` berhadiah besar cooldown 7 hari,
   `.hitman` khusus level 10 ke atas.
 - **Perlindungan anti-rampasan** (fix pra-deploy): serangan paksa
   tanpa persetujuan kini dibatasi cooldown **per target** dan cap
   rampasan — adu pet maks 50.000 per target per jam, `.membunuh`
-  curi maks 25.000 dengan proteksi target 4 jam, `.attackguild`
+  curi maks 25.000 dengan proteksi target 4 jam, `.guildserang`
   punya roll pertahanan dan cooldown 6 jam. Satu pemain tidak bisa
   lagi dikuras berulang oleh rotasi penyerang.
 - `.berdagang` ber-cooldown per partner (8 jam) menutup farming akun
@@ -277,13 +277,13 @@ satu patokan sehat (`.kerja` ±96.000 Koin Tempest/jam untuk free):
 
 Guild dirombak jadi pencapaian kolektif, bukan pembelian impulsif:
 
-- **Buat guild: 10.000.000 Koin Tempest** (`.createguild`) — sekitar
+- **Buat guild: 10.000.000 Koin Tempest** (`.guildbuat`) — sekitar
   104 jam patokan penghasilan solo, atau patungan 3–4 anggota
   1–2 minggu. Cukup mahal untuk terasa prestisius, cukup terjangkau
   untuk rivalitas cepat hidup.
-- Keanggotaan lengkap: `.joinguild` (menunggu diterima),
+- Keanggotaan lengkap: `.guildgabung` (menunggu diterima),
   `.guildinvite`, `.guildaccept`, `.guilddecline`,
-  `.guildinviteacc`, `.guildleave`, `.guildkick`, staff
+  `.guildterimaundangan`, `.guildkeluar`, `.guildkick`, staff
   (`.guildstaff`, `.guildpromote`, `.guilddemote`), daftar dan info
   (`.guildlist`, `.guildinfo`, `.myguild`).
 - `.guilddonate` — donasi ke kas guild. Kas guild adalah kas bersama
@@ -294,11 +294,11 @@ Guild dirombak jadi pencapaian kolektif, bukan pembelian impulsif:
   112.500.000), attack, guardian, harta, eliksir. Semua jalur ke
   titik 5 = 63.250.000 kolektif; semua max = 252.750.000.
 - `.guildwar` deklarasi perang antar-guild (50.000), terima/tolak
-  deklarasi, `.attackguild` serang guild lain dengan pertahanan dan
+  deklarasi, `.guildserang` serang guild lain dengan pertahanan dan
   cooldown.
-- `.delguild` membubarkan guild kini wajib konfirmasi eksplisit;
+- `.guildbubar` membubarkan guild kini wajib konfirmasi eksplisit;
   biaya buat dan kas hangus, dinyatakan di depan.
-- `.tutorguild` — panduan guild di dalam bot.
+- `.guildpanduan` — panduan guild di dalam bot.
 - State guild yang menggantung kini menyembuhkan diri (self-heal),
   tidak lagi mengunci pemain di luar guild selamanya.
 
@@ -309,7 +309,7 @@ Guild dirombak jadi pencapaian kolektif, bukan pembelian impulsif:
   cooldown 1 jam, `.membunuh` dan `.hitman` di jalur PvP.
 - Sisi hukumnya hidup: `.polisi` mini-game khusus job polisi
   (sekarang benar-benar mensyaratkan pekerjaan polisi),
-  `.penjara` memenjarakan pemain 1 jam, `.checkjail`,
+  `.penjara` memenjarakan pemain 1 jam, `.cekpenjara`,
   `.listpenjara`, `.bebaskan` — semua khusus polisi.
 - `.hutang` untuk cek hutang RPG.
 
@@ -383,6 +383,8 @@ sebelum deploy. Ringkasannya, tanpa detail eksploitasi:
 
 ## Daftar lengkap perintah RPG (150 tampil)
 
+> Nama perintah RPG dibuat lebih gampang ditebak (mis. `.profilerpg`); nama lama tetap jalan sebagai alias, tercantum sekali di kolom alias tabel di bawah.
+
 Daftar berikut digenerate dari registry rilis; alias adalah nama lain
 yang sama-sama jalan.
 
@@ -390,12 +392,12 @@ yang sama-sama jalan.
 
 | Perintah | Alias | Fungsi |
 |---|---|---|
-| `.profilfile` | .pp, .my | Profil RPG pemain |
+| `.profilerpg` | .profilfile, .pp, .my | Profil RPG pemain |
 | `.inv` | .inventory, .money, .exp | Inventaris RPG pemain |
 | `.balance` | .bal | Saldo RPG: koin, XP, dan berlian |
 | `.dompet` | .dp | Dompet RPG: limit, koin, dan exp |
-| `.lbrpg` | .leaderboardrpg, .toprpg | Peringkat pemain RPG |
-| `.checkrole` | .role, .levelrole | Cek role RPG dari level |
+| `.toprpg` | .lbrpg, .leaderboardrpg | Peringkat pemain RPG |
+| `.cekrole` | .checkrole, .role, .levelrole | Cek role RPG dari level |
 | `.cekpoin` | — | Cek Poin Tempest |
 | `.cooldown` | .cd | Status cooldown aksi RPG |
 
@@ -404,17 +406,17 @@ yang sama-sama jalan.
 | Perintah | Alias | Fungsi |
 |---|---|---|
 | `.bank` | .bankcek, .cekbank | Info bank RPG pemain |
-| `.atm` | .nabung, .atmall, .nabungall | Nabung koin ke Brankas Guild |
-| `.pull` | .tarik, .pullall, .tarikall | Tarik koin dari Brankas Guild |
+| `.nabung` | .atm, .atmall, .nabungall | Nabung koin ke Brankas Guild |
+| `.tarik` | .pull, .pullall, .tarikall | Tarik koin dari Brankas Guild |
 | `.tf` | .transfer | Transfer koin/item RPG ke pemain lain |
 | `.mentransfer` | .mentf | Transfer RPG varian klasik |
-| `.moneytopoin` | — | Tukar Koin Tempest jadi Poin Tempest (fee 50%) |
-| `.pointomoney` | — | Tukar Poin Tempest jadi Koin Tempest (fee 5%) |
-| `.exchangepoint` | .exchange, .expoint | Tukar point XP jadi stat |
-| `.buydm` | .buyalldm | Beli Berlian Tempest memakai XP |
+| `.koinkepoin` | .moneytopoin | Tukar Koin Tempest jadi Poin Tempest (fee 5%) |
+| `.poinkekoin` | .pointomoney | Tukar Poin Tempest jadi Koin Tempest (fee 5%) |
+| `.tukarpointxp` | .exchangepoint, .exchange, .expoint | Tukar point XP jadi stat |
+| `.beliberlian` | .buydm, .buyalldm | Beli Berlian Tempest memakai XP |
 | `.tukargems` | .exchangegems | Tukar gems jadi diamond (10 gems = 1 diamond) |
 | `.hutang` | — | Cek hutang RPG |
-| `.cupon` | — | Lihat jumlah kupon RPG |
+| `.kupon` | .cupon | Lihat jumlah kupon RPG |
 
 ### Klaim Berkala & Hadiah
 
@@ -431,7 +433,7 @@ yang sama-sama jalan.
 | `.freegift` | — | Tukar kode gift gratis RPG |
 | `.premgift` | — | Klaim gift premium RPG berkala (khusus premium) |
 | `.redeem` | .coderedem, .redemcode | Tukar kode redeem RPG |
-| `.dailymisi` | — | Misi harian RPG: koin, exp, dan limit acak |
+| `.misiharian` | .dailymisi | Misi harian RPG: koin, exp, dan limit acak |
 | `.airdrop` | — | Cari airdrop di grup: rare, ampas, atau zonk |
 
 ### Kerja & Penghasilan
@@ -453,10 +455,10 @@ yang sama-sama jalan.
 | `.nyawer` | .sawer | Nyawer RPG: sawer money ke peserta grup acak |
 | `.job` | — | Info pekerjaan tetap RPG kamu |
 | `.lamarkerja` | — | Lamar pekerjaan tetap RPG sesuai level |
-| `.jobkerja` | — | Bekerja sesuai pekerjaan tetap RPG |
+| `.kerjajob` | .jobkerja | Bekerja sesuai pekerjaan tetap RPG |
 | `.akunyt` | — | Lihat akun YouTube RPG |
-| `.createakunyt` | — | Buat akun YouTube RPG |
-| `.deleteakun` | — | Hapus akun YouTube RPG |
+| `.buatakunyt` | .createakunyt | Buat akun YouTube RPG |
+| `.hapusakunyt` | .deleteakun | Hapus akun YouTube RPG |
 | `.ytlive` | .ytstreaming | Live streaming YouTube RPG: subscribers, donasi, play button |
 
 ### Gathering & Sumber Daya
@@ -471,7 +473,7 @@ yang sama-sama jalan.
 | `.berburu` | .hunt | Berburu RPG: buru 12 jenis hewan ke kandang |
 | `.hunter` | — | Hunter RPG: lawan monster acak, menang atau mati |
 | `.mancing` | .memancing, .fishing | Mancing RPG: mode emosi dan mode bertingkat |
-| `.berkebon` | — | Berkebon RPG: tanam 5 bibit, panen buah |
+| `.berkebun` | .berkebon | Berkebun RPG: tanam 5 bibit, panen buah |
 | `.buah` | .listbuah, .fruits | Lihat stok buah RPG |
 
 ### Petualangan, Dungeon & Misi
@@ -482,7 +484,7 @@ yang sama-sama jalan.
 | `.berpetualang` | — | Berpetualang ke area acak dan panen hadiah perjalanan |
 | `.dungeon` | — | Masuki dungeon bersama sampai 4 pemain dan taklukkan ruangannya |
 | `.misi` | .mission | Ambil misi berperingkat F sampai SSS dan selesaikan untuk exp, kristal dan permata |
-| `.questgame` | — | Kuis quest: jawab pertanyaan untuk exp dan kristal |
+| `.kuisquest` | .questgame | Kuis quest: jawab pertanyaan untuk exp dan kristal |
 
 ### Pertarungan & PvP
 
@@ -493,34 +495,34 @@ yang sama-sama jalan.
 | `.fightkucing` | — | Adu pet Kucing melawan pemain lain di grup |
 | `.fightkyubi` | — | Adu pet Kyubi melawan pemain lain di grup |
 | `.fightnaga` | — | Adu pet Naga melawan pemain lain di grup |
-| `.fightphonix` | — | Adu pet Phonix melawan pemain lain di grup |
+| `.fightphoenix` | .fightphonix | Adu pet Phoenix melawan pemain lain di grup |
 | `.duel` | .dya, .dno | Tantang pemain lain berduel (terima dengan .dya, tolak dengan .dno) |
 | `.bertarung` | .fight | Tantang pemain lain bertarung dengan taruhan yang disepakati dua pihak |
 | `.berlatih` | — | Latih satu stat tempur naik 1 dengan biaya 10 stamina |
 | `.attacktitan` | — | Serang para Titan dengan perlengkapan tempurmu |
 | `.koboy` | — | Kejar dan tangkap penjahat dalam 5 langkah |
-| `.warewolf` | — | Permainan warewolf grup (maksimal 3 pemain) |
+| `.werewolfrpg` | .warewolf | Permainan werewolf grup RPG (maksimal 3 pemain) |
 | `.kill` | — | Aksi kill berhadiah besar dengan cooldown 7 hari |
 | `.membunuh` | — | Bunuh pemain lain dan curi sebagian uangnya |
 | `.hitman` | .bunuh | Misi hitman khusus level 10 ke atas: bayaran besar, warn naik 1 |
 | `.buyattack` | — | Beli attack 25.000 per poin (batas beli 500) |
 | `.buydefense` | — | Beli defense 25.000 per poin (batas beli 500) |
 | `.buyspeed` | — | Beli speed 25.000 per poin (batas beli 500) |
-| `.buystrenght` | — | Beli strenght 25.000 per poin (batas beli 500) |
+| `.buystrength` | .buystrenght | Beli strength 25.000 per poin (batas beli 500) |
 | `.selectskill` | .slectskill | Pilih class tempur yang memberi efek nyata di pertarungan |
 
 ### Toko, Crafting & Konsumsi
 
 | Perintah | Alias | Fungsi |
 |---|---|---|
-| `.shop` | .toko, .buy, .sell, .beli, .jual | Toko RPG: beli & jual item, armor, limit, cupon |
-| `.shopfish` | — | Toko ikan RPG: beli & jual ikan |
+| `.shop` | .toko, .buy, .sell, .beli, .jual | Toko RPG: beli & jual item, armor, limit, kupon |
+| `.tokoikan` | .shopfish | Toko ikan RPG: beli & jual ikan |
 | `.pasar` | — | Pasar RPG: jual ikan & hewan buruan |
-| `.open` | .gacha | Buka crate RPG (pack 10/100/1000) |
+| `.gacha` | .open | Buka crate RPG (pack 10/100/1000) |
 | `.opencrate` | — | Buka crate RPG klasik (pack 1/10/100/1000, boxs, gardenboxs, cupon) |
 | `.craft` | .crafting, .blacksmith, .chant | Crafting RPG: buat alat dari bahan |
 | `.build` | .bangun, .upgd | Bangun bangunan RPG dari kayu & batu |
-| `.uptool` | .upgrade | Upgrade level alat RPG |
+| `.upgradealat` | .uptool, .upgrade | Upgrade level alat RPG |
 | `.repair` | .perbaiki | Perbaiki durability alat RPG |
 | `.meracik` | .racik | Meracik ramuan, potion, string & lainnya |
 | `.ramuan` | — | Beri ramuan ke pet untuk naik level |
@@ -528,7 +530,7 @@ yang sama-sama jalan.
 | `.eat` | .makan | Makan makanan untuk stamina/health |
 | `.heal` | .use, .pakai | Heal memakai potion (+50 per potion) |
 | `.buygift` | — | Beli kode gift untuk ditukar di .freegift |
-| `.gunshop` | .buygun, .sellgun | Toko senjata RPG (money) |
+| `.tokosenjata` | .gunshop, .buygun, .sellgun | Toko senjata RPG (money) |
 | `.resto` | — | Restauran RPG: beli makanan jadi |
 | `.dokter` | — | Mini-game dokter: tangani pasien |
 
@@ -545,10 +547,10 @@ yang sama-sama jalan.
 | Perintah | Alias | Fungsi |
 |---|---|---|
 | `.guild` | — | Info guild RPG kamu |
-| `.createguild` | — | Buat guild RPG baru (10.000.000 Koin Tempest) |
-| `.joinguild` | — | Minta bergabung ke guild RPG (menunggu diterima owner/staff) |
-| `.guildleave` | — | Keluar dari guild RPG |
-| `.delguild` | — | Bubarkan guild RPG (khusus owner guild) |
+| `.guildbuat` | .createguild | Buat guild RPG baru (10.000.000 Koin Tempest) |
+| `.guildgabung` | .joinguild | Minta bergabung ke guild RPG (menunggu diterima owner/staff) |
+| `.guildkeluar` | .guildleave | Keluar dari guild RPG |
+| `.guildbubar` | .delguild | Bubarkan guild RPG (khusus owner guild) |
 | `.guildinfo` | — | Info guild RPG pemain lain |
 | `.myguild` | — | Info guild RPG kamu |
 | `.guildlist` | — | Daftar guild RPG publik |
@@ -559,16 +561,16 @@ yang sama-sama jalan.
 | `.guildinvite` | — | Undang pemain ke guild RPG (owner) |
 | `.guildaccept` | — | Terima permintaan bergabung ke guild RPG (owner/staff) |
 | `.guilddecline` | — | Tolak permintaan bergabung atau undangan guild RPG |
-| `.guildinviteacc` | — | Terima undangan guild RPG yang masuk ke kamu |
-| `.guildinfoacc` | — | Info guild RPG untuk owner dengan cek anggota |
-| `.guildlistacc` | — | Daftar guild RPG (khusus anggota guild) |
+| `.guildterimaundangan` | .guildinviteacc | Terima undangan guild RPG yang masuk ke kamu |
+| `.guilddetail` | .guildinfoacc | Info detail guild kamu (khusus owner, cek anggota) |
+| `.guildlistanggota` | .guildlistacc | Daftar guild RPG (khusus anggota guild) |
 | `.guilddonate` | — | Donasi Koin Tempest ke kas guild RPG |
-| `.attackguild` | — | Serang guild RPG lain secara acak: curi eliksir & harta |
+| `.guildserang` | .attackguild | Serang guild RPG lain secara acak: curi eliksir & harta |
 | `.guildwar` | — | Deklarasikan perang ke guild RPG lain (owner, 50.000) |
-| `.guildwaracc` | — | Terima deklarasi perang guild RPG (owner) |
+| `.guildterimaperang` | .guildwaracc | Terima deklarasi perang guild RPG (owner) |
 | `.guildwarpause` | — | Batalkan atau tolak deklarasi perang guild RPG (owner) |
 | `.guildupgrade` | — | Upgrade level/atribut guild RPG (harga naik bertahap) |
-| `.tutorguild` | — | Tutorial guild RPG |
+| `.guildpanduan` | .tutorguild | Tutorial guild RPG |
 
 ### Kriminal & Hukum
 
@@ -579,7 +581,7 @@ yang sama-sama jalan.
 | `.copet` | — | Mencopet di grup: money & exp kecil, stamina -20 |
 | `.polisi` | — | Mini-game polisi dan pencuri RPG (khusus job polisi) |
 | `.penjara` | — | Penjarakan pemain 1 jam (khusus pekerjaan polisi) |
-| `.checkjail` | .cj, .jailstatus, .statuspenjara | Cek status dan sisa waktu penjara RPG |
+| `.cekpenjara` | .checkjail, .cj, .jailstatus, .statuspenjara | Cek status dan sisa waktu penjara RPG |
 | `.listpenjara` | .penjaralist | Daftar pemain yang dipenjara (khusus polisi) |
 | `.bebaskan` | — | Bebaskan pemain dari penjara (khusus polisi) |
 | `.bansos` | .korupsi | Korupsi bansos: +/-100.000, peluang 50/50, cooldown 1 jam |
