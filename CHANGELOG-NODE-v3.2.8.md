@@ -1,21 +1,20 @@
 # Rimuru Assistant v3.2.8 — Changelog
 
-Perbaikan unduhan YouTube dan perapian teks & sistem bot.
+## Download YouTube jalan lagi
 
-## YouTube — unduhan jalan lagi
+- `.ytmp4`, `.ytmp3`, dan `.play` sudah bisa dipakai lagi — video dan audio YouTube bisa diunduh seperti biasa.
+- Kualitas video yang dikirim **360p (MP4)**, audionya jadi **MP3**.
+- Kualitas **480p, 720p, dan 1080p belum tersedia** karena sumber gratis yang dipakai cuma menyediakan 360p.
+- Kalau sumber utama gagal, bot otomatis pindah ke sumber cadangan.
 
-- `.ytmp4`, `.ytmp3`, dan `.play` (audio YouTube) kini memakai **sumber unduhan baru** yang menyajikan file langsung dari servernya, jadi pesan *"Sumbernya sedang tidak bisa diakses"* tidak muncul lagi.
-- Video diunduh sebagai **MP4 360p**; audio dikonversi ke **MP3 128k** dengan ffmpeg. Kartu detail menampilkan kualitas yang benar-benar dikirim.
-- Sumber lama tetap jadi cadangan dengan batas waktu pendek (12 detik), sehingga saat sumber utama gagal bot tidak menggantung lama.
-- Catatan: sumber gratis yang dipakai saat ini hanya menyediakan 360p. Kualitas 480/720/1080 menyusul terpisah.
+## Teks lebih mudah dibaca
 
-## Teks & sistem dirapikan
-
-- `.cooldown` kini ringkas: hanya aksi yang masih cooldown yang ditampilkan, sisanya *"Semua aksi siap dipakai ✅"*.
-- `.cekrole` tanpa baris dobel; `.cekpoin` dapat petunjuk tukar poin; `.misi7` memakai kalimat lebih natural plus legenda ikon ✅ 🎁 ⏳ 🔒.
-- `.pasar` judulnya dibetulkan menjadi **Pasar Tempest** (sebelumnya salah jadi Toko Ikan).
-- Istilah Inggris diterjemahkan ke Indonesia: **Toko Pet**, **Adu Pet**, **Beri Makan**, **Pilih Kelas**, **Hasil Berburu Monster**, **Kuis**, **Kasino**, **Werewolf**, dan label `.cooldown` lainnya.
-- Alias baru: `.shop`/`.toko`, `.buy`/`.beli`, `.sell`/`.jual` — nama perintah gaya Go ikut jalan.
-- Command `.berburu` berdiri sendiri (sebelumnya nyasar jadi alias adventure): 12 hewan buruan, cooldown 1 jam, bonus busur +25%.
+- `.cooldown` sekarang cuma menampilkan yang masih cooldown — tidak panjang lagi.
+- `.cekrole` tidak dobel, `.cekpoin` ada cara tukar poin.
+- `.misi7` kalimatnya dirapikan dan ada arti ikonnya (✅ selesai, 🎁 siap diambil, ⏳ belum, 🔒 terkunci).
+- `.pasar` judulnya dibenarkan jadi Pasar Tempest.
+- Istilah Inggris diganti ke Indonesia: Toko Pet, Adu Pet, Beri Makan, Pilih Kelas, Hasil Berburu Monster, Kuis, Kasino, Werewolf.
+- Bisa pakai nama lain: `.shop`, `.buy`, `.sell`, `.toko`, `.beli`, `.jual`.
+- Perintah baru `.berburu` — 12 hewan buruan, cooldown 1 jam, bonus busur +25%.
 
 > Terimakasih sudah memakai Rimuru Assistant ❤️
