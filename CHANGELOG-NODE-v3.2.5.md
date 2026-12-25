@@ -19,3 +19,4 @@
 
 ## RPG
 - Command `.turnamen` (Liga RPG mingguan) dan alias `.leaderboardrpg` ditambahkan.
+- Leaderboard RPG (`.toprpg` / `.leaderboardrpg`) kini tampil sebagai kartu gambar.
