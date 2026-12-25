@@ -1,0 +1,13 @@
+# Rimuru Assistant v3.2.5 — Changelog
+
+## Downloader Diperbaiki
+- `.ytmp4` & `.ytmp3` kembali normal — memakai sumber baru yang lebih stabil.
+- Kualitas **480p & 720p** aktif. **1080p** sementara belum tersedia karena endpoint stream 1080p dari sumber sedang timeout.
+- `.play` tetap berjalan untuk pencarian & unduh lagu.
+
+## Order & Tombol
+- Order **Premium** & **Sewa Grup** kini memakai tombol **Setujui / Tolak** — tidak perlu ketik manual lagi.
+
+## Menu & Profil
+- `.menu` — blok **"Lagi Rame Minggu Ini"** memakai data 7 hari terakhir, tanpa fitur RPG; blok **"Mulai Dari Sini"** dihapus.
+- `.profile` — pill **MENANG** dihapus, menyisakan **STATUS**.
