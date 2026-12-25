@@ -11,3 +11,11 @@
 ## Menu & Profil
 - `.menu` — blok **"Lagi Rame Minggu Ini"** memakai data 7 hari terakhir, tanpa fitur RPG; blok **"Mulai Dari Sini"** dihapus.
 - `.profile` — pill **MENANG** dihapus, menyisakan **STATUS**.
+
+## Ping & Leaderboard
+- Dashboard statistik gambar kini tampil lewat `.ping`; perintah `.stats` dihapus.
+- Teks `.ping` dirapikan agar ringkas dan mudah dibaca.
+- Desain leaderboard game baru bergaya podium juara (bukan tampilan kode).
+
+## RPG
+- Command `.turnamen` (Liga RPG mingguan) dan alias `.leaderboardrpg` ditambahkan.
