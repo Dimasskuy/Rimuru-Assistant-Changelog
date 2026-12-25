@@ -19,4 +19,5 @@
 
 ## RPG
 - Command `.turnamen` (Liga RPG mingguan) dan alias `.leaderboardrpg` ditambahkan.
-- Leaderboard RPG (`.toprpg` / `.leaderboardrpg`) kini tampil sebagai kartu gambar.
+- Leaderboard RPG kembali ke `.leaderboard` / `.lb` dengan pilihan papan Diamond, Koin, EXP, Level, dan Bank (kartu gambar + tombol pilih papan).
+- Leaderboard game dipindah ke `.topgame` / `.lbgame`.
