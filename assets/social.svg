@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Rimuru Assistant — Changelog">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111010"/>
+      <stop offset="1" stop-color="#1B1917"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="0.88" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#E3A15A" stop-opacity="0.14"/>
+      <stop offset="0.55" stop-color="#E3A15A" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#E3A15A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FFFFFF" stroke-opacity="0.032" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E3A15A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#E3A15A" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .label { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 15px; letter-spacing: 4px; fill: #E3A15A; }
+      .title { font-family: 'DejaVu Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 136px; font-weight: 700; fill: #EFE9DE; letter-spacing: -3.5px; }
+      .sub { font-family: 'DejaVu Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 25px; fill: #ABA398; }
+      .chipText { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; fill: #CFC7BA; letter-spacing: 0.4px; }
+      .url { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 16px; fill: #8A847A; letter-spacing: 0.3px; }
+      .ver { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; fill: #8A847A; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#warm)"/>
+
+  <text x="72" y="96" class="label">RIMURU ASSISTANT</text>
+
+  <text x="66" y="248" class="title">Changelog<tspan fill="#E3A15A" font-size="74">.</tspan></text>
+
+  <rect x="72" y="282" width="360" height="4" rx="2" fill="url(#fadeLine)"/>
+
+  <text x="72" y="342" class="sub">Semua catatan rilis bot WhatsApp</text>
+  <text x="72" y="378" class="sub">Rimuru Assistant, dari migrasi Node.js</text>
+  <text x="72" y="414" class="sub">sampai update terbaru.</text>
+
+  <!-- version chips -->
+  <g>
+    <rect x="72" y="462" width="104" height="40" rx="20" fill="#E3A15A" fill-opacity="0.14" stroke="#E3A15A" stroke-opacity="0.55"/>
+    <text x="92" y="487" class="chipText" style="fill:#E3A15A">v3.2.9</text>
+    <rect x="190" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="210" y="487" class="chipText">v3.2.8</text>
+    <rect x="308" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="328" y="487" class="chipText">v3.2.7</text>
+    <rect x="426" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="446" y="487" class="chipText">v3.2.5</text>
+    <rect x="544" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="564" y="487" class="chipText">v3.2.4</text>
+  </g>
+
+  <text x="72" y="580" class="url">github.com/Dimasskuy/Rimuru-Assistant-Changelog</text>
+
+  <!-- rising timeline, right -->
+  <g transform="translate(0 0)">
+    <path d="M 780 512 L 880 494 L 966 470 L 1046 430 L 1124 372 L 1188 296" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+    <path d="M 780 512 L 880 494 L 966 470 L 1046 430 L 1124 372 L 1188 296" fill="none" stroke="#E3A15A" stroke-opacity="0.55" stroke-width="2"/>
+
+    <circle cx="780" cy="512" r="5" fill="#8A847A"/>
+    <circle cx="880" cy="494" r="5" fill="#8A847A"/>
+    <circle cx="966" cy="470" r="5" fill="#ABA398"/>
+    <circle cx="1046" cy="430" r="5" fill="#ABA398"/>
+    <circle cx="1124" cy="372" r="5" fill="#CFC7BA"/>
+    <circle cx="1188" cy="296" r="34" fill="none" stroke="#E3A15A" stroke-opacity="0.22"/>
+    <circle cx="1188" cy="296" r="16" fill="none" stroke="#E3A15A" stroke-opacity="0.4"/>
+    <circle cx="1188" cy="296" r="8" fill="#E3A15A"/>
+
+    <text x="1170" y="252" class="ver" style="fill:#E3A15A">v3.2.9</text>
+  </g>
+</svg>

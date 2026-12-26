@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Rimuru Assistant — Changelog">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111010"/>
+      <stop offset="1" stop-color="#1A1816"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="0.08" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#E3A15A" stop-opacity="0.11"/>
+      <stop offset="0.55" stop-color="#E3A15A" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#E3A15A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E3A15A" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#E3A15A" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .label { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 3.5px; fill: #E3A15A; }
+      .title { font-family: 'DejaVu Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 78px; font-weight: 700; fill: #EFE9DE; letter-spacing: -1.8px; }
+      .sub { font-family: 'DejaVu Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 17px; fill: #8A847A; }
+      .pillText { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 13px; fill: #EFE9DE; letter-spacing: 0.4px; }
+      .ver { font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; fill: #ABA398; letter-spacing: 0.5px; }
+      .verNew { fill: #EFE9DE; font-weight: 700; }
+
+      .rise { opacity: 0; animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .r1 { animation-delay: 0.06s; }
+      .r2 { animation-delay: 0.16s; }
+      .r3 { animation-delay: 0.3s; }
+      .r4 { animation-delay: 0.42s; }
+      .rule { transform-box: fill-box; transform-origin: 0% 50%; animation: draw 1s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both; }
+
+      .tlLine { stroke-dasharray: 1 3; stroke: #FFFFFF; stroke-opacity: 0.16; stroke-width: 1.4; }
+      .tlDot { transform-box: fill-box; transform-origin: center; opacity: 0; animation: dotin 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .d1 { animation-delay: 0.35s; }
+      .d2 { animation-delay: 0.45s; }
+      .d3 { animation-delay: 0.55s; }
+      .d4 { animation-delay: 0.65s; }
+      .d5 { animation-delay: 0.75s; }
+
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3.4s ease-out infinite; }
+      .headlineRow { opacity: 0; animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards; }
+      .headlineRow2 { opacity: 0; animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.86s forwards; }
+      .headlineRow3 { opacity: 0; animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.94s forwards; }
+      .headlineRow4 { opacity: 0; animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.02s forwards; }
+
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes draw {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes dotin {
+        from { opacity: 0; transform: scale(0.4); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes pulse {
+        0% { opacity: 0.5; transform: scale(0.9); }
+        70% { opacity: 0; transform: scale(2.1); }
+        100% { opacity: 0; transform: scale(2.1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rise, .rule, .tlDot, .pulse, .headlineRow, .headlineRow2, .headlineRow3, .headlineRow4 { animation: none; opacity: 1; transform: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1280" height="300" fill="url(#bg)"/>
+  <rect width="1280" height="300" fill="url(#grid)"/>
+  <rect width="1280" height="300" fill="url(#warm)"/>
+
+  <text x="72" y="74" class="label rise r1">RIMURU ASSISTANT</text>
+
+  <text x="68" y="156" class="title rise r2">Changelog<tspan fill="#E3A15A" font-size="46">.</tspan></text>
+
+  <rect class="rule" x="72" y="176" width="300" height="3" rx="1.5" fill="url(#fadeLine)"/>
+
+  <text x="72" y="212" class="sub rise r3">Catatan tiap rilis, dari migrasi Node.js sampai update terbaru.</text>
+
+  <g class="rise r4">
+    <rect x="72" y="234" width="206" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <circle cx="93" cy="252" r="3.5" fill="#E3A15A"/>
+    <text x="106" y="257" class="pillText">Terbaru · v3.2.9</text>
+  </g>
+
+  <!-- release timeline, right -->
+  <g>
+    <text x="912" y="56" class="label" style="fill:#8A847A">RILIS TERAKHIR</text>
+
+    <line class="tlLine" x1="932" y1="86" x2="932" y2="242"/>
+
+    <g class="tlDot d1">
+      <circle class="pulse" cx="932" cy="86" r="9" fill="#E3A15A" fill-opacity="0.35"/>
+      <circle cx="932" cy="86" r="6.5" fill="#E3A15A"/>
+      <text x="958" y="91" class="ver verNew headlineRow">v3.2.9</text>
+      <text x="1034" y="91" class="ver" font-size="12">26 Des 2026</text>
+    </g>
+    <g class="tlDot d2">
+      <circle cx="932" cy="125" r="4" fill="#ABA398"/>
+      <text x="958" y="130" class="ver headlineRow2">v3.2.8</text>
+      <text x="1034" y="130" class="ver" font-size="12">25 Des 2026</text>
+    </g>
+    <g class="tlDot d3">
+      <circle cx="932" cy="164" r="4" fill="#8A847A"/>
+      <text x="958" y="169" class="ver headlineRow3">v3.2.7</text>
+      <text x="1034" y="169" class="ver" font-size="12">25 Des 2026</text>
+    </g>
+    <g class="tlDot d4">
+      <circle cx="932" cy="203" r="4" fill="#8A847A"/>
+      <text x="958" y="208" class="ver headlineRow4">v3.2.5</text>
+      <text x="1034" y="208" class="ver" font-size="12">25 Des 2026</text>
+    </g>
+    <g class="tlDot d5">
+      <circle cx="932" cy="242" r="4" fill="#8A847A"/>
+      <text x="958" y="247" class="ver headlineRow4">v3.2.4</text>
+      <text x="1034" y="247" class="ver" font-size="12">25 Des 2026</text>
+    </g>
+  </g>
+</svg>

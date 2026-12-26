@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rimuru Assistant — Changelog</title>
+  <meta name="description" content="Semua catatan rilis bot WhatsApp Rimuru Assistant: dari migrasi Go ke Node.js sampai update terbaru v3.2.9.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rimuru Assistant — Changelog">
+  <meta property="og:description" content="Semua catatan rilis bot WhatsApp Rimuru Assistant: dari migrasi Go ke Node.js sampai update terbaru v3.2.9.">
+  <meta property="og:url" content="https://dimasskuy.github.io/Rimuru-Assistant-Changelog/">
+  <meta property="og:image" content="https://dimasskuy.github.io/Rimuru-Assistant-Changelog/assets/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Rimuru Assistant — Changelog">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rimuru Assistant — Changelog">
+  <meta name="twitter:description" content="Semua catatan rilis bot WhatsApp Rimuru Assistant: dari migrasi Go ke Node.js sampai update terbaru v3.2.9.">
+  <meta name="twitter:image" content="https://dimasskuy.github.io/Rimuru-Assistant-Changelog/assets/social.png">
+  <meta name="theme-color" content="#111010">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111010'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E3A15A'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #111010;
+      --surface: #171513;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --ink: #EFE9DE;
+      --secondary: #ABA398;
+      --muted: #847D73;
+      --accent: #E3A15A;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    main { max-width: 880px; margin: 0 auto; padding: 72px 24px 96px; }
+
+    .kicker {
+      margin: 0 0 16px;
+      font: 500 12.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 9vw, 84px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+    .lede {
+      margin: 24px 0 0;
+      max-width: 34em;
+      font-size: 18px;
+      color: var(--secondary);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin: 28px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+    }
+    .meta .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+    .latest {
+      margin: 64px 0 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .latest-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 4px; }
+    .latest h2 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+    .latest .tag {
+      font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      border: 1px solid rgba(227, 161, 90, 0.45);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+    .latest .date { font: 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+    .latest h3 {
+      margin: 28px 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .latest ul { margin: 0; padding-left: 18px; }
+    .latest li { margin: 6px 0; color: var(--secondary); }
+    .latest li code {
+      font: 13.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+    .latest .more { display: inline-block; margin-top: 24px; font-size: 14.5px; }
+
+    .older { margin: 72px 0 0; }
+    .older h2 {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .release {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .release .ver {
+      font: 600 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+    }
+    .release .ver a { color: inherit; }
+    .release .ver a:hover { color: var(--accent); }
+    .release p { margin: 0; color: var(--secondary); font-size: 15px; }
+    .release .date {
+      display: block;
+      margin-bottom: 2px;
+      font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      main { padding: 48px 20px 72px; }
+      .latest { padding: 20px; }
+      .release { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Rimuru Assistant</p>
+    <h1>Changelog</h1>
+    <p class="lede">Semua catatan rilis bot WhatsApp Rimuru Assistant, dari migrasi Go ke Node.js sampai update terbaru.</p>
+    <p class="meta"><span class="dot"></span> rilis terbaru v3.2.9 · 26 Desember 2026 · <a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog">repo di GitHub</a></p>
+  </header>
+
+  <section class="latest">
+    <div class="latest-head">
+      <h2>v3.2.9</h2>
+      <span class="tag">terbaru</span>
+      <span class="date">26 Desember 2026</span>
+    </div>
+
+    <h3>YouTube kualitas tinggi sudah bisa</h3>
+    <ul>
+      <li>720p lewat <code>.ytmp4720</code> dan 1080p lewat <code>.ytmp41080</code>, khusus user premium.</li>
+      <li>User biasa <code>.ytmp4</code> tetap 480p kalau tersedia; kalau sumbernya cuma punya 1080p (misalnya Shorts), bot ambil 360p.</li>
+      <li>Audio <code>.ytmp3</code> dan <code>.play</code> sekarang diambil langsung jadi MP3, lebih cepat.</li>
+      <li>Kalau sumber utama gagal, bot otomatis pindah ke sumber cadangan.</li>
+    </ul>
+
+    <h3>Perbaikan</h3>
+    <ul>
+      <li><code>.smeme</code> jalan lagi. Sumber unggah gambarnya mengubah format balasan, sekarang bot bisa baca format baru maupun yang lama.</li>
+      <li><code>.toimg</code> bisa mengubah sticker gerak (animasi) jadi gambar dengan mengambil frame pertamanya.</li>
+      <li><code>.heal</code> tanpa teks otomatis minum potion sampai HP penuh.</li>
+      <li>Daftar item di <code>.use</code>, <code>.eat</code>, <code>.heal</code>, dan jual-beli tidak lagi terbaca kosong.</li>
+    </ul>
+
+    <h3>Tampilan &amp; bahasa</h3>
+    <ul>
+      <li>Kartu <code>.ping</code> baru: tema gelap, grafik aktivitas 7 hari, dan info kapan error terakhir.</li>
+      <li><code>.lbrpg</code> ikut bahasa pilihan user, Indonesia atau Inggris.</li>
+      <li><code>.dashboard</code>, <code>.dash</code>, <code>.stats</code>, <code>.statistik</code> bisa dipakai lagi (tersembunyi, isinya sama dengan <code>.ping</code>).</li>
+    </ul>
+
+    <a class="more" href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-NODE-v3.2.9.md">Baca changelog lengkap v3.2.9</a>
+  </section>
+
+  <section class="older">
+    <h2>Rilis sebelumnya</h2>
+
+    <div class="release">
+      <div class="ver"><a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-NODE-v3.2.8.md">v3.2.8</a></div>
+      <p><span class="date">25 Desember 2026</span>Downloader YouTube jalan lagi: <code>.ytmp4</code>, <code>.ytmp3</code>, dan <code>.play</code>. Info kualitas lain ditampilkan, teks bot dirapikan.</p>
+    </div>
+
+    <div class="release">
+      <div class="ver"><a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-NODE-v3.2.7.md">v3.2.7</a></div>
+      <p><span class="date">25 Desember 2026</span>Paritas RPG penuh: 100+ perintah RPG baru dari versi Go, test naik dari 269 ke 429.</p>
+    </div>
+
+    <div class="release">
+      <div class="ver"><a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-NODE-v3.2.5.md">v3.2.5</a></div>
+      <p><span class="date">25 Desember 2026</span>Downloader 480p dan 720p aktif, order premium dan sewa pakai tombol, kartu statistik lewat <code>.ping</code>, leaderboard RPG kembali.</p>
+    </div>
+
+    <div class="release">
+      <div class="ver"><a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-NODE-v3.2.4.md">v3.2.4</a></div>
+      <p><span class="date">25 Desember 2026</span>Migrasi besar dari Go ke Node.js: RPG Tempest, kartu SVG ke PNG, database SQLite, 468 trigger unik.</p>
+    </div>
+
+    <div class="release">
+      <div class="ver"><a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-RPG-1.3.6.md">v1.3.6</a></div>
+      <p><span class="date">21 Desember 2026</span>Audit RPG: <code>.daftarrpg</code>, bangunan dan alat punya efek nyata, teks bot dirapikan.</p>
+    </div>
+
+    <div class="release">
+      <div class="ver"><a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-RPG-1.2.5.md">v1.2.5</a></div>
+      <p><span class="date">12 Desember 2026</span>Game RPG kembali dengan tema Tempest.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Rimuru Assistant — changelog publik</span>
+    <a href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog">github.com/Dimasskuy/Rimuru-Assistant-Changelog</a>
+  </footer>
+</main>
+</body>
+</html>
