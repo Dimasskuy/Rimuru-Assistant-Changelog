@@ -43,15 +43,15 @@
   <!-- version chips -->
   <g>
     <rect x="72" y="462" width="104" height="40" rx="20" fill="#E3A15A" fill-opacity="0.14" stroke="#E3A15A" stroke-opacity="0.55"/>
-    <text x="92" y="487" class="chipText" style="fill:#E3A15A">v3.2.9</text>
+    <text x="92" y="487" class="chipText" style="fill:#E3A15A">v3.3.2</text>
     <rect x="190" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="210" y="487" class="chipText">v3.2.8</text>
+    <text x="210" y="487" class="chipText">v3.2.9</text>
     <rect x="308" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="328" y="487" class="chipText">v3.2.7</text>
+    <text x="328" y="487" class="chipText">v3.2.8</text>
     <rect x="426" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="446" y="487" class="chipText">v3.2.5</text>
+    <text x="446" y="487" class="chipText">v3.2.7</text>
     <rect x="544" y="462" width="104" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="564" y="487" class="chipText">v3.2.4</text>
+    <text x="564" y="487" class="chipText">v3.2.5</text>
   </g>
 
   <text x="72" y="580" class="url">github.com/Dimasskuy/Rimuru-Assistant-Changelog</text>
@@ -70,6 +70,6 @@
     <circle cx="1188" cy="296" r="16" fill="none" stroke="#E3A15A" stroke-opacity="0.4"/>
     <circle cx="1188" cy="296" r="8" fill="#E3A15A"/>
 
-    <text x="1170" y="252" class="ver" style="fill:#E3A15A">v3.2.9</text>
+    <text x="1170" y="252" class="ver" style="fill:#E3A15A">v3.3.2</text>
   </g>
 </svg>
