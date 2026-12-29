@@ -10,6 +10,7 @@ Versi rapi bisa dibuka di halaman web: [dimasskuy.github.io/Rimuru-Assistant-Cha
 
 ## Rilis
 
+- [v3.3.2 · 29 Desember 2026](https://dimasskuy.github.io/Rimuru-Assistant-Changelog/#v3-3-2) — Fitur `.jadibot` dan `.wink`, perbaikan media balasan & TikTok, menu interaktif kembali
 - [v3.2.9 · 26 Desember 2026](https://dimasskuy.github.io/Rimuru-Assistant-Changelog/#v3-2-9) — YouTube 720p/1080p buat premium, fix `.smeme` & `.toimg`, kartu `.ping` baru
 - [v3.2.8 · 25 Desember 2026](https://dimasskuy.github.io/Rimuru-Assistant-Changelog/#v3-2-8) — Downloader YouTube jalan lagi, teks dirapikan
 - [v3.2.7 · 25 Desember 2026](https://dimasskuy.github.io/Rimuru-Assistant-Changelog/#v3-2-7) — Paritas RPG penuh, 100+ perintah
