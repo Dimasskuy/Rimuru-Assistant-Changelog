@@ -177,17 +177,16 @@
 
     <h3>Stiker audio <code>.sa</code> kembali tampil</h3>
     <ul>
-      <li><code>.sa</code> sekarang mengirim stiker audio lewat jalur native Baileys (<code>sendMessage</code> dengan <code>sticker</code> + <code>sound</code>), bukan rakitan <code>relayMessage</code> manual lagi.</li>
-      <li>Duplikasi field <code>audioStickerMessage</code> di wire dihapus karena Baileys 7.3.0 sudah meng-encode-nya secara native.</li>
-      <li>Audio Ogg lebih dari 30 detik dipotong ulang supaya lolos batas pengiriman stiker audio.</li>
+      <li><code>.sa</code> kembali tampil normal: stiker audio sekarang terkirim dengan benar.</li>
+      <li>Stiker audio dengan durasi lebih dari 30 detik dipotong otomatis agar sesuai batas WhatsApp.</li>
     </ul>
 
     <h3>Perbaikan</h3>
     <ul>
-      <li><code>.ping</code>: metrik CPU dibaca dari cgroup container dan dipisahkan dari pemakaian bot.</li>
-      <li>Jadibot: pairing code baru diminta setelah socket siap, dan grup yang juga berisi bot utama diabaikan jadibot.</li>
-      <li>Downloader YouTube: unduhan file dari youtubeultra di-retry sampai 4x saat kena 422 sementara.</li>
-      <li><code>.menu</code>: tombol saluran update dihapus; tautan salurannya tetap ada di teks menu.</li>
+      <li><code>.ping</code>: angka pemakaian CPU ditampilkan lebih akurat dan dipisah dari metrik server.</li>
+      <li>Jadibot: proses pairing lebih stabil, dan jadibot tidak aktif di grup yang juga berisi bot utama.</li>
+      <li>Downloader YouTube: unduhan file dicoba ulang otomatis saat gagal sementara.</li>
+      <li><code>.menu</code>: tombol saluran update dihapus, tautan saluran tetap ada di teks menu.</li>
     </ul>
 
     <a class="more" href="https://github.com/Dimasskuy/Rimuru-Assistant-Changelog/blob/main/CHANGELOG-NODE-v3.3.3.md">Baca changelog lengkap v3.3.3</a>

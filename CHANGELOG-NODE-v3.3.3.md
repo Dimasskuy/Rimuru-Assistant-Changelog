@@ -2,15 +2,14 @@
 
 ## Stiker audio `.sa` kembali tampil
 
-- `.sa` sekarang mengirim stiker audio lewat jalur native Baileys (`sendMessage` dengan `sticker` + `sound`), bukan rakitan `relayMessage` manual lagi.
-- Duplikasi field `audioStickerMessage` di wire dihapus karena Baileys 7.3.0 sudah meng-encode-nya secara native.
-- Audio Ogg lebih dari 30 detik dipotong ulang supaya lolos batas pengiriman stiker audio.
+- `.sa` kembali tampil normal: stiker audio sekarang terkirim dengan benar.
+- Stiker audio dengan durasi lebih dari 30 detik dipotong otomatis agar sesuai batas WhatsApp.
 
 ## Perbaikan
 
-- `.ping`: metrik CPU dibaca dari cgroup container dan dipisahkan dari pemakaian bot.
-- Jadibot: pairing code baru diminta setelah socket siap, dan grup yang juga berisi bot utama diabaikan jadibot.
-- Downloader YouTube: unduhan file dari youtubeultra di-retry sampai 4x saat kena 422 sementara.
-- `.menu`: tombol saluran update dihapus; tautan salurannya tetap ada di teks menu.
+- `.ping`: angka pemakaian CPU ditampilkan lebih akurat dan dipisah dari metrik server.
+- Jadibot: proses pairing lebih stabil, dan jadibot tidak aktif di grup yang juga berisi bot utama.
+- Downloader YouTube: unduhan file dicoba ulang otomatis saat gagal sementara.
+- `.menu`: tombol saluran update dihapus, tautan saluran tetap ada di teks menu.
 
 > Terimakasih sudah memakai Rimuru Assistant ❤️
